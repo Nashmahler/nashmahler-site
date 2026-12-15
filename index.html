@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nash Mahler, automation for startups</title>
+<meta name="claude:search" content="A dark, cinematic one-page website for a fractional automation builder who works with small startup teams. A slowly turning solid bronze globe etched with glowing ones and zeros floats over a flowing bronze-to-blue background while sparks rise. Visitors read about past builds, a monthly plan and how a free audit works, then book one. Similar to a portfolio or agency landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#F3EBE2;--soft:#B9B2AA;--dim:#8A847D;--bronze:#D49A5E;--line:rgba(255,255,255,.12);--panel:rgba(8,6,5,.72)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--bronze)}
+h1,h2,h3{font-family:'Inter Tight',Inter,system-ui,sans-serif;font-weight:600;line-height:1.04;letter-spacing:-.03em;margin:0;color:#FFF6ED}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+main,header,footer{position:relative;z-index:1}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,60px)}
+.ch{display:inline-block;opacity:0;transform:translateY(.45em);filter:blur(10px);transition:opacity .9s cubic-bezier(.25,1,.5,1),transform .9s cubic-bezier(.25,1,.5,1),filter .9s cubic-bezier(.25,1,.5,1)}
+.in .ch{opacity:1;transform:none;filter:blur(0)}
+[data-r]{opacity:0;transform:translateY(28px);transition:opacity 1s cubic-bezier(.25,1,.5,1) .25s,transform 1s cubic-bezier(.25,1,.5,1) .25s}
+[data-r].in{opacity:1;transform:none}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 26px;border-radius:999px;background:#FFF6ED;color:#0B0806;text-decoration:none;font-weight:500;font-size:15px;transition:transform .3s,background .3s}
+.btn:hover{transform:scale(1.04);background:#fff}
+.btn.ghost{background:transparent;color:#FFF6ED;border:1px solid rgba(255,246,237,.35)}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--bronze);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ch,[data-r]{opacity:1;transform:none;filter:none}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<style>
+.top{position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line);background:linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.25));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.brand{font-size:13px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:#FFF6ED;text-decoration:none}
+.top nav{display:flex;align-items:center;gap:26px}
+.top nav a.l{color:var(--soft);text-decoration:none;font-size:14px}
+.top nav a.l:hover{color:#fff}
+.top .btn{min-height:44px;padding:10px 20px;font-size:14px}
+@media(max-width:760px){.top nav a.l{display:none}}
+</style>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="#">Nash Mahler</a>
+<nav aria-label="Main">
+<a class="l" href="#work">Work</a>
+<a class="l" href="#plan">Plan</a>
+<a class="l" href="#how">How it works</a>
+<a class="btn" href="#book">Book a free audit</a>
+</nav>
+</div>
+</header>
+
+<main>
+<style>
+.hero{min-height:calc(100svh - 68px);display:flex;align-items:flex-end;padding-bottom:clamp(48px,10vh,110px)}
+.hero .copy{max-width:640px;display:flex;flex-direction:column;gap:26px}
+.hero h1{font-size:clamp(40px,5.2vw,72px);letter-spacing:-.04em}
+.hero p{margin:0;font-size:clamp(17px,1.6vw,20px);color:var(--soft);max-width:560px;text-shadow:0 2px 20px #000}
+.kick{font-size:14px;color:var(--bronze);font-weight:400}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+</style>
+<section class="hero">
+<div class="wrap" style="width:100%">
+<div class="copy">
+<div class="kick" data-r>Fractional automation for startups</div>
+<h1 class="split">Your automation person, without the full-time hire.</h1>
+<p data-r>I build the internal tools and AI workflows that a 10 to 50 person team keeps putting off: request intake, onboarding, lead routing, reporting and alerts. Async, on a simple monthly plan.</p>
+<div class="row" data-r>
+<a class="btn" href="#book">Book a free 30-minute audit</a>
+<a class="btn ghost" href="#work">See what I've built</a>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+.sec{padding:clamp(90px,14vh,150px) 0}
+.sec h2{font-size:clamp(36px,5vw,64px);margin-bottom:18px;letter-spacing:-.035em}
+.lede{margin:0 0 48px;color:var(--soft);max-width:620px;font-size:18px}
+.pains{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));border-top:1px solid var(--line)}
+.pains div{padding:34px 28px 34px 0;border-bottom:1px solid var(--line)}
+.pains h3{font-size:23px;letter-spacing:-.02em;margin-bottom:10px}
+.pains p{margin:0;color:var(--soft);font-size:16px}
+</style>
+<section class="sec">
+<div class="wrap">
+<h2 class="split">Sound familiar?</h2>
+<div class="pains" data-r>
+<div><h3>Requests pile up</h3><p>Questions and tickets sit in a shared inbox or channel with no clear owner.</p></div>
+<div><h3>Onboarding is manual</h3><p>Every new hire means someone setting up accounts and sending the same links again.</p></div>
+<div><h3>Reports get rebuilt by hand</h3><p>Someone copies numbers between tools every week instead of doing their real job.</p></div>
+</div>
+</div>
+</section>
+
+<style>
+.work{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.work article{background:var(--panel);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:34px 30px;display:flex;flex-direction:column;gap:10px}
+.work .tag{font-size:13px;color:var(--bronze)}
+.work h3{font-size:24px;letter-spacing:-.02em}
+.work p{margin:0;color:var(--soft);font-size:16px}
+.work .st{font-size:13px;color:var(--dim);margin-top:auto;padding-top:10px}
+</style>
+<section class="sec" id="work">
+<div class="wrap">
+<h2 class="split">What I've built</h2>
+<p class="lede" data-r>Working agents and automations, each built end to end. The same kinds of builds I'd do for your team.</p>
+<div class="work" data-r>
+<article><span class="tag">People ops</span><h3>Slack HR helpdesk</h3><p>Employees ask HR questions in Slack and get answers from company policy. Anything it can't answer goes to the right person.</p><span class="st">Slack · Claude API · <a href="https://github.com/Nashmahler/people-helpdesk">View on GitHub</a></span></article>
+<article><span class="tag">IT and onboarding</span><h3>New-hire onboarding agent</h3><p>Sets up a new hire's accounts through Okta and walks them through their first days, so nobody does it by hand.</p><span class="st">Okta · Claude API · <a href="https://github.com/Nashmahler/onboarding-agent">View on GitHub</a></span></article>
+<article><span class="tag">Sales ops</span><h3>Lead router</h3><p>Enriches inbound leads and routes each one to the right rep in Salesforce, so no lead waits in a queue.</p><span class="st">Salesforce · Clay · <a href="https://github.com/Nashmahler/lead-router">View on GitHub</a></span></article>
+<article><span class="tag">Market signals</span><h3>Hiring tracker</h3><p>Watches job postings at 300+ companies and sends a digest of what changed, on a schedule.</p><span class="st">Python · GitHub Actions · Supabase</span></article>
+<article><span class="tag">Research</span><h3>Daily intelligence brief</h3><p>Pulls the day's news on a topic and writes a short brief every morning, before anyone opens their laptop.</p><span class="st">Claude API · GitHub Actions</span></article>
+<article><span class="tag">Content</span><h3>Explainer video pipeline</h3><p>Turns a script into a short rendered explainer video from code, for launches, changelogs and how-tos.</p><span class="st">Python · Claude API</span></article>
+</div>
+</div>
+</section>
+
+<style>
+.plan{display:flex;flex-wrap:wrap;gap:clamp(32px,6vw,90px);align-items:center}
+.plan .l{flex:1 1 380px}
+.card{flex:1 1 420px;max-width:520px;padding:clamp(30px,4vw,48px);border:1px solid rgba(212,154,94,.45);background:rgba(20,12,6,.6);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:4px;display:flex;flex-direction:column;gap:24px}
+.price{font-family:'Inter Tight',sans-serif;font-weight:600;letter-spacing:-.045em;font-size:clamp(56px,7vw,84px);line-height:1;color:#FFF6ED}
+.price small{font-family:Inter,sans-serif;letter-spacing:0;font-weight:400;font-size:16px;color:var(--soft);margin-left:8px}
+.card ul{margin:0;padding:0;list-style:none;display:grid;gap:12px;font-size:16px}
+.card li{display:flex;gap:12px}
+.card li::before{content:"";flex:none;width:6px;height:6px;margin-top:10px;border-radius:50%;background:var(--bronze);box-shadow:0 0 10px var(--bronze)}
+.card .note{margin:0;font-size:14px;color:var(--dim)}
+</style>
+<section class="sec" id="plan">
+<div class="wrap plan">
+<div class="l">
+<h2 class="split">One simple plan</h2>
+<p class="lede" data-r style="margin:0">A builder on call for the automations your team keeps asking for, at a fraction of a hire.</p>
+</div>
+<div class="card" data-r>
+<div class="price">$1,500<small>per month</small></div>
+<ul>
+<li>Up to 2 new automations a month</li>
+<li>Fixes and changes to anything I've built</li>
+<li>Async in Slack, replies within one business day</li>
+<li>You own every account, workflow and line of code</li>
+<li>3-month start, then month to month</li>
+</ul>
+<a class="btn" href="#book" style="justify-content:center">Start with a free audit</a>
+<p class="note">Not sure yet? Start with one fixed-price build from $750.</p>
+</div>
+</div>
+</section>
+
+<style>
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0;border-top:1px solid var(--line)}
+.steps li{position:relative;padding:34px 26px 10px 0}
+.steps li::before{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;border-radius:50%;background:var(--bronze);box-shadow:0 0 12px var(--bronze)}
+.steps h3{font-size:22px;letter-spacing:-.02em;margin-bottom:10px}
+.steps p{margin:0;color:var(--soft);font-size:16px}
+</style>
+<section class="sec" id="how">
+<div class="wrap">
+<h2 class="split">How it works</h2>
+<p class="lede" data-r>From first call to first build in about two weeks.</p>
+<ol class="steps" data-r>
+<li><h3>Free audit</h3><p>A 30-minute call on where your team loses time each week.</p></li>
+<li><h3>Your list</h3><p>Within 48 hours, a written list of 5 automations I'd build first. Yours to keep either way.</p></li>
+<li><h3>First build</h3><p>Pick one and I build it, as a fixed-price project or as month one of the plan.</p></li>
+<li><h3>Keep going</h3><p>If it's saving time, we keep working down the list each month.</p></li>
+</ol>
+</div>
+</section>
+
+<style>
+.about{display:flex;flex-wrap:wrap;gap:clamp(32px,6vw,90px)}
+.about .t{flex:1 1 460px;display:grid;gap:18px}
+.about .t p{margin:0;color:var(--soft)}
+.about .k{flex:1 1 300px}
+.k span.h{display:block;font-size:13px;color:var(--dim);margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;color:var(--ink);background:rgba(0,0,0,.35)}
+</style>
+<section class="sec">
+<div class="wrap about">
+<div class="t">
+<h2 class="split">About me</h2>
+<p data-r>I'm Nash. I've spent four years in operations, most recently running day-to-day ops for a 700+ unit residential portfolio. Along the way I taught myself to build with AI, and now I build agents and automations for teams that want the busywork gone.</p>
+<p data-r>I think like an operator first: what's slowing the team down, what it costs, and the simplest build that fixes it. Based in Broomfield, Colorado, and working with teams anywhere.</p>
+</div>
+<div class="k" data-r>
+<span class="h">Tools I build with</span>
+<div class="chips" id="chips"></div>
+</div>
+</div>
+</section>
+
+<style>
+.cta{text-align:center;display:flex;flex-direction:column;align-items:center;gap:22px;padding-bottom:40px}
+.cta h2{max-width:900px}
+.cta p{margin:0;color:var(--soft);max-width:520px}
+.cta .mail{font-size:15px;color:var(--dim)}
+</style>
+<section class="sec" id="book">
+<div class="wrap cta">
+<h2 class="split">Find out what you could automate.</h2>
+<p data-r>30 minutes, free, and you keep the written list whether we work together or not.</p>
+<a class="btn" href="mailto:mahler.nash@gmail.com?subject=Free%20automation%20audit" data-r>Book a free audit</a>
+<span class="mail" data-r>mahler.nash@gmail.com · <a href="https://www.linkedin.com/in/nash-mahler">LinkedIn</a></span>
+</div>
+</section>
+</main>
+
+<footer style="border-top:1px solid var(--line);padding:28px 0;font-size:13px;color:var(--dim);text-align:center">© 2026 Nash Mahler</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const tools=['Claude API','Claude Code','n8n','Zapier','Python','Slack','Okta','Salesforce','Clay','Supabase','GitHub Actions','Vercel'];
+document.getElementById('chips').innerHTML=tools.map(t=>`<span>${t}</span>`).join('');
+
+for(const t of document.querySelectorAll('.split')){
+  let d=0;
+  t.innerHTML=t.innerHTML.split(/(<br\s*\/?>)/i).map(p=>/^<br/i.test(p)?p:p.split(' ').map(w=>'<span style="display:inline-block;white-space:nowrap">'+[...w].map(c=>`<span class="ch" style="transition-delay:${(d++*0.03).toFixed(2)}s">${c}</span>`).join('')+'</span>').join(' ')).join('');
+}
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{threshold:.15});
+document.querySelectorAll('.split,[data-r]').forEach(el=>io.observe(el));
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(window.THREE){
+const small=innerWidth<760;
+const cv=document.getElementById('gl');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:!small,alpha:false,powerPreference:'high-performance'});
+R.setPixelRatio(Math.min(devicePixelRatio,small?1.5:1.75));R.setSize(innerWidth,innerHeight);
+R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.6;
+const S=new THREE.Scene();S.background=new THREE.Color(0);
+const C=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,.1,100);C.position.set(0,.2,small?10.4:5.2);S.add(C);
+
+const U={uTime:{value:0},uRes:{value:new THREE.Vector2(innerWidth,innerHeight)},uMouse:{value:new THREE.Vector2()},uScroll:{value:0}};
+const bg=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.ShaderMaterial({uniforms:U,depthWrite:false,depthTest:false,toneMapped:false,
+vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+fragmentShader:`uniform float uTime,uScroll;uniform vec2 uRes,uMouse;
+void main(){vec2 uv=(gl_FragCoord.xy-.5*uRes)/uRes.y;float a=uRes.x/uRes.y,t=uTime*.08,s=uScroll,d=s*5.;
+vec2 w=uv;w.x+=sin(uv.y*2.5+t*.2+d)*.35;w.y+=cos(uv.x*2.5-t*.15-d*.8)*.35;w.x+=sin(uv.y*1.2-t*.1-d*1.5)*.25;w.y+=cos(uv.x*1.2+t*.18+d*1.2)*.25;
+w+=vec2(s*.04,-s*.02)+vec2(uMouse.x*a*.05,uMouse.y*.05);
+float w1=sin(dot(w,vec2(cos(.6),sin(.6)))*2.4+t);float w2=cos(dot(w,vec2(cos(-.7),sin(-.7)))*3.2-t*1.4+w1*.4);float w3=sin(dot(w,vec2(cos(1.2),sin(1.2)))*4.+t*1.8+w2*.5);
+float f=w1*.5+w2*.35+w3*.15;float cr=pow(max(0.,1.-abs(f-.1)),2.5)*.5+pow(max(0.,1.-abs(f-.15)),8.)*.9;
+float k=smoothstep(0.,1.,s);
+vec3 sh=mix(vec3(.001,.0006,.0004),vec3(.0004,.0006,.0012),k),a1=mix(vec3(.085,.04,.015),vec3(.015,.035,.065),k),a2=mix(vec3(.05,.022,.008),vec3(.008,.02,.045),k),c=mix(vec3(.45,.3,.18),vec3(.18,.35,.55),k);
+vec3 col=mix(sh,a2,smoothstep(-.6,.2,f));col=mix(col,a1,smoothstep(0.,.8,f));col+=c*cr*1.4;col*=1.-dot(uv,uv)*.12;gl_FragColor=vec4(col,1.);}`}));
+bg.position.z=-8;bg.renderOrder=-10;C.add(bg);
+
+function tex(draw){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');draw(x);return new THREE.CanvasTexture(c)}
+const dot=tex(x=>{const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.25,'rgba(255,255,255,.85)');g.addColorStop(.6,'rgba(255,255,255,.3)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64)});
+
+// studio reflections so the metal reads as a real object
+const env=new THREE.Scene(),pan=(c,w,h,p,r)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:c,side:THREE.DoubleSide}));m.position.set(...p);m.lookAt(0,0,0);env.add(m)};
+pan(0xfff1e0,6,4,[5,6,4]);pan(0x9fc4ff,4,6,[-7,2,-4]);pan(0x402818,12,3,[0,-6,0]);pan(0xffffff,2,2,[0,4,7]);
+const pm=new THREE.PMREMGenerator(R),envMap=pm.fromScene(env,.04).texture;
+
+// etched binary: glowing digits wrapped around the sphere
+const dc=document.createElement('canvas');dc.width=2048;dc.height=1024;const dx=dc.getContext('2d');
+dx.fillStyle='#000';dx.fillRect(0,0,2048,1024);dx.font='600 22px Menlo, Consolas, monospace';dx.textBaseline='top';
+for(let y=8;y<1024;y+=26)for(let x=4;x<2048;x+=17){const a=Math.random();if(a<.38)continue;dx.fillStyle=`rgba(255,255,255,${(.25+Math.random()*.75).toFixed(2)})`;dx.fillText(Math.random()<.5?'0':'1',x,y)}
+const dt=new THREE.CanvasTexture(dc);dt.anisotropy=R.capabilities.getMaxAnisotropy();
+
+const G=new THREE.Group();S.add(G);const rad=1.3;
+const globe=new THREE.Mesh(new THREE.SphereGeometry(rad,128,96),new THREE.MeshStandardMaterial({color:0xB0723F,metalness:.9,roughness:.32,envMap,envMapIntensity:.9,emissive:0xFFA64D,emissiveMap:dt,emissiveIntensity:1.15,bumpMap:dt,bumpScale:.012}));
+G.add(globe);
+const halo=new THREE.Mesh(new THREE.SphereGeometry(rad*1.035,64,48),new THREE.MeshBasicMaterial({color:0xFF9A4A,transparent:true,opacity:.06,blending:THREE.AdditiveBlending,side:THREE.BackSide,depthWrite:false}));G.add(halo);
+S.add(new THREE.AmbientLight(0xffffff,.08));
+const key=new THREE.SpotLight(0xffffff,6,0,Math.PI/4,.9);key.position.set(4,6,3);S.add(key);
+const rim=new THREE.DirectionalLight(0xe3f2ff,3.5);rim.position.set(-5,3,-4);S.add(rim);
+const fill=new THREE.DirectionalLight(0xfff3e6,.5);fill.position.set(-2,-4,2);S.add(fill);
+const gm=[];
+
+const SC=small?200:380,sp=new Float32Array(SC*3),sc=new Float32Array(SC*3),sd=[];
+for(let i=0;i<SC;i++){sp[i*3]=(Math.random()-.5)*6.5;sp[i*3+1]=(Math.random()-.5)*5-.5;sp[i*3+2]=(Math.random()-.5)*6.5;
+if(Math.random()<.6){sc.set([1,.4+Math.random()*.15,.05+Math.random()*.1],i*3)}else{sc.set([.55+Math.random()*.15,.82+Math.random()*.12,1],i*3)}
+sd.push({x:(Math.random()-.5)*.4,y:.15+Math.random()*.3,z:(Math.random()-.5)*.4,s:.5+Math.random()*1.5,r:.05+Math.random()*.15,p:Math.random()*6.28})}
+const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(sp,3));sg.setAttribute('color',new THREE.BufferAttribute(sc,3));
+const sparks=new THREE.Points(sg,new THREE.PointsMaterial({size:.035,map:dot,vertexColors:true,transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false}));S.add(sparks);
+
+let mx=0,my=0,tx=0,ty=0,cur=0;const clock=new THREE.Clock();
+addEventListener('pointermove',e=>{tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1});
+addEventListener('resize',()=>{C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix();R.setSize(innerWidth,innerHeight);U.uRes.value.set(innerWidth,innerHeight)});
+const look=new THREE.Vector3(),pos=new THREE.Vector3();
+function frame(){
+  const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
+  const max=document.documentElement.scrollHeight-innerHeight,target=max>0?scrollY/max:0;
+  cur+=(target-cur)*.05;mx+=(tx-mx)*.05;my+=(ty-my)*.05;
+  G.rotation.y+=dt*.12;G.rotation.x=my*.15;G.rotation.z=mx*.05;
+  const vel=Math.abs(target-cur),mul=1+vel*9,turb=vel*.8;
+  for(let i=0;i<SC;i++){const j=i*3,d=sd[i];sp[j]+=d.x*dt*mul;sp[j+1]+=d.y*dt*mul;sp[j+2]+=d.z*dt*mul;const sw=d.r*(1+turb*4);sp[j]+=Math.sin(t*d.s+d.p)*sw*dt;sp[j+2]+=Math.cos(t*d.s+d.p)*sw*dt;
+    if(sp[j+1]>3||Math.abs(sp[j])>3.5||Math.abs(sp[j+2])>3.5){sp[j+1]=-2.5;sp[j]=(Math.random()-.5)*3;sp[j+2]=(Math.random()-.5)*3}}
+  sg.attributes.position.needsUpdate=true;
+  const phi=cur*Math.PI*2,lift=Math.sin(cur*Math.PI),radius=(5.2-lift*.8)*(small?2:1);
+  pos.set(radius*Math.sin(phi),.2+lift*.8,radius*Math.cos(phi));C.position.lerp(pos,.05);
+  const e=(Math.cos(Math.min(1,cur/.08)*Math.PI)+1)*.5;
+  look.set(small?0:-1.9*e,small?-2.75*e:-.1,0);C.lookAt(look);
+  globe.material.emissiveIntensity=1.15-.45*Math.min(1,cur/.1);
+  U.uTime.value=t;U.uMouse.value.set(mx,-my);U.uScroll.value=cur;
+  R.render(S,C);
+  if(!reduce)requestAnimationFrame(frame);
+}
+frame();
+if(reduce)addEventListener('scroll',()=>requestAnimationFrame(frame),{passive:true});
+}
+}
+</script>
+</body>
+</html>
